@@ -441,7 +441,7 @@ export const APPS: App[] = [
 ]
 
 export const FOUNDER = {
-  name: 'Jhonn Torres',
+  name: 'Jhonn Alexander Torres Castro',
   role: 'Founder',
   email: 'torres.castro.alex@gmail.com',
   whatsappDisplay: '+57 305 418 4380',

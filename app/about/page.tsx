@@ -66,8 +66,20 @@ export default function AboutPage() {
             </AnimatedSection>
             <AnimatedSection direction="right">
               <Card highlight className="md:p-9">
-                <div className="mb-1 font-display text-[28px] font-medium tracking-[-0.02em] text-[var(--ink)]">{FOUNDER.name}</div>
-                <div className="mb-6 text-[12px] uppercase tracking-[0.25em] text-[var(--label)]">{FOUNDER.role} · Zynex Labs</div>
+                <div className="mb-7 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/founder/jhonn.jpg"
+                    alt={`${FOUNDER.name}, ${FOUNDER.role} of Zynex Labs`}
+                    width={128}
+                    height={160}
+                    className="h-40 w-32 shrink-0 border border-[var(--line)] object-cover object-top"
+                  />
+                  <div>
+                    <div className="mb-2 font-display text-[28px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">{FOUNDER.name}</div>
+                    <div className="text-[12px] uppercase tracking-[0.25em] text-[var(--label)]">{FOUNDER.role} · Zynex Labs</div>
+                  </div>
+                </div>
                 <div>
                   {[
                     ['Email', FOUNDER.email, `mailto:${FOUNDER.email}`],
