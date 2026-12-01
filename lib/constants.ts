@@ -440,9 +440,22 @@ export const APPS: App[] = [
   },
 ]
 
+export const FOUNDER = {
+  name: 'Jhonn Torres',
+  role: 'Founder',
+  email: 'torres.castro.alex@gmail.com',
+  whatsappDisplay: '+57 305 418 4380',
+  whatsappHref: 'https://wa.me/573054184380',
+  linkedin: 'https://www.linkedin.com/in/jhonnalexandertorrescastro/',
+  github: 'https://github.com/DevJhonnTorres',
+  portfolio: 'https://jhonn-torres-portfolio.vercel.app',
+}
+
 export const SOCIAL_LINKS = [
-  { label: 'GitHub', href: 'https://github.com/DevJhonnTorres' },
-  { label: 'Founder', href: 'https://jhonn-torres-portfolio.vercel.app' },
+  { label: 'GitHub', href: FOUNDER.github },
+  { label: 'LinkedIn', href: FOUNDER.linkedin },
+  { label: 'WhatsApp', href: FOUNDER.whatsappHref },
+  { label: 'Founder', href: FOUNDER.portfolio },
 ]
 
 export const TECH_STRIP = ['Next.js', 'TypeScript', 'Solidity', 'Base', 'Python', 'OpenAI', 'AWS', 'Docker', 'Foundry', 'PostgreSQL']

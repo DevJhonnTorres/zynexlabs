@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import { COMPANY, STACK_GROUPS } from '@/lib/constants'
+import { COMPANY, FOUNDER, STACK_GROUPS } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -54,6 +54,41 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-[var(--line)] px-5 py-14 md:px-12 md:py-20">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+            <AnimatedSection direction="left">
+              <SectionHeading number="02" eyebrow="The founder" title="Talk to" titleItalic="the founder." className="!mb-4" />
+              <p className="text-[17px] leading-[1.85] text-[var(--muted)]">
+                Write to me directly. Every project at Zynex Labs starts with a conversation with the person who will be accountable for it.
+              </p>
+            </AnimatedSection>
+            <AnimatedSection direction="right">
+              <Card highlight className="md:p-9">
+                <div className="mb-1 font-display text-[28px] font-medium tracking-[-0.02em] text-[var(--ink)]">{FOUNDER.name}</div>
+                <div className="mb-6 text-[12px] uppercase tracking-[0.25em] text-[var(--label)]">{FOUNDER.role} · Zynex Labs</div>
+                <div>
+                  {[
+                    ['Email', FOUNDER.email, `mailto:${FOUNDER.email}`],
+                    ['WhatsApp', FOUNDER.whatsappDisplay, FOUNDER.whatsappHref],
+                    ['LinkedIn', 'in/jhonnalexandertorrescastro', FOUNDER.linkedin],
+                    ['GitHub', 'DevJhonnTorres', FOUNDER.github],
+                  ].map(([label, value, href]) => (
+                    <div key={label} className="flex flex-col gap-1 border-b border-[var(--line)] py-3 sm:flex-row sm:items-baseline sm:gap-4">
+                      <span className="w-28 shrink-0 text-[12px] uppercase tracking-[0.2em] text-[var(--label)]">{label}</span>
+                      <a href={href} target={label === 'Email' ? undefined : '_blank'} rel="noopener noreferrer" className="break-words text-[15px] text-[var(--text)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline">{value}</a>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button href={FOUNDER.whatsappHref} external size="lg">Message on WhatsApp</Button>
+                </div>
+              </Card>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[var(--line)] px-5 py-14 md:px-12 md:py-20">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-5 md:grid-cols-2">
           {[
             { label: 'Mission', text: COMPANY.mission },
@@ -71,7 +106,7 @@ export default function AboutPage() {
 
       <section className="border-b border-[var(--line)] px-5 py-14 md:px-12 md:py-20">
         <div className="mx-auto max-w-[1200px]">
-          <SectionHeading number="02" eyebrow="Principles" title="How we" titleItalic="operate." />
+          <SectionHeading number="03" eyebrow="Principles" title="How we" titleItalic="operate." />
           <div className="grid grid-cols-1 border-l border-t border-[var(--line)] md:grid-cols-2">
             {COMPANY.values.map((val, i) => (
               <AnimatedSection key={val.title} delay={i * 0.06} className="h-full">
@@ -88,7 +123,7 @@ export default function AboutPage() {
 
       <section className="border-b border-[var(--line)] px-5 py-14 md:px-12 md:py-20">
         <div className="mx-auto max-w-[1200px]">
-          <SectionHeading number="03" eyebrow="Technology" title="Our" titleItalic="stack." />
+          <SectionHeading number="04" eyebrow="Technology" title="Our" titleItalic="stack." />
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-10">
             {STACK_GROUPS.map((group, gi) => (
               <AnimatedSection key={group.title} delay={gi * 0.06}>
