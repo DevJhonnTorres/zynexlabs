@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   description: 'Zynex Labs S.A.S. — advanced technology infrastructure company founded in Colombia in 2024.',
 }
 
+const techSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 export default function AboutPage() {
   return (
     <>
@@ -132,7 +134,16 @@ export default function AboutPage() {
                 </div>
                 <div className="divide-y divide-[var(--line)]">
                   {group.items.map(item => (
-                    <div key={item} className="cursor-default py-2.5 text-[15px] text-[var(--muted)] transition-colors hover:text-[var(--ink)]">
+                    <div key={item} className="group flex cursor-default items-center gap-3 py-2.5 text-[15px] text-[var(--muted)] transition-colors hover:text-[var(--ink)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/tech/${techSlug(item)}.svg`}
+                        alt=""
+                        width={20}
+                        height={20}
+                        loading="lazy"
+                        className="h-5 w-5 shrink-0 object-contain opacity-70 grayscale brightness-[0.55] transition-all duration-300 group-hover:opacity-100 group-hover:brightness-100 group-hover:grayscale-0"
+                      />
                       {item}
                     </div>
                   ))}
