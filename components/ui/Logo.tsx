@@ -102,21 +102,32 @@ export function Logo({ className = '', size = 'md', variant = 'light', immediate
       ) : (
         <video
           ref={videoRef}
-          src="/logo-intro.mp4"
+          src={variant === 'dark' ? '/logo-intro.mp4' : '/logo-intro-light.mp4'}
           muted
           loop
           playsInline
-          preload="auto"
+          preload={variant === 'dark' ? 'auto' : 'metadata'}
           aria-hidden="true"
           tabIndex={-1}
           onError={() => setFailed(true)}
           className="pointer-events-none absolute left-0 top-0 max-w-none origin-top-left"
-          style={{
-            width: `${(VIDEO.w / CROP.w) * 100}%`,
-            transform: `translate(${-(CROP.x / VIDEO.w) * 100}%, ${-(CROP.y / VIDEO.h) * 100}%)`,
-            filter,
-            mixBlendMode: variant === 'dark' ? 'screen' : 'multiply',
-          }}
+          style={
+            variant === 'dark'
+              ? {
+                  // Only used by the 2s loading intro: crop + recolor the full 720p video with CSS.
+                  width: `${(VIDEO.w / CROP.w) * 100}%`,
+                  transform: `translate(${-(CROP.x / VIDEO.w) * 100}%, ${-(CROP.y / VIDEO.h) * 100}%)`,
+                  filter,
+                  mixBlendMode: 'screen',
+                }
+              : {
+                  // Light variant is pre-cropped (CROP) and pre-recolored (brightness 1.1 / contrast 1.25
+                  // baked in) on a pure-white background, so it needs no filter or blend mode and the
+                  // browser can play it without per-frame compositing. Re-encode with ffmpeg if the logo changes.
+                  width: '100%',
+                  height: '100%',
+                }
+          }
         />
       )}
     </span>
