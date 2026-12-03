@@ -20,12 +20,12 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-white">
-      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 md:px-12">
+      <div className="mx-auto flex h-[96px] max-w-[1200px] items-center justify-between px-5 md:px-12">
         <Link href="/" className="no-underline" aria-label="Zynex Labs home">
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Main">
+        <nav className="relative z-10 hidden items-center gap-9 md:flex" aria-label="Main">
           {NAV_LINKS.map(link => {
             const active = isActive(link.href)
             return (
@@ -48,7 +48,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center border border-[var(--line)] text-[var(--ink)] md:hidden"
+          className="relative z-10 flex h-11 w-11 items-center justify-center border border-[var(--line)] bg-white text-[var(--ink)] md:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"

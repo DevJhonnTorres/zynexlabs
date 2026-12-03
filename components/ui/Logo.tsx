@@ -11,18 +11,25 @@ interface LogoProps {
   immediate?: boolean
 }
 
-// Crop of the 1280x720 source video around the logo (px).
-const CROP = { x: 288, y: 205, w: 734, h: 315 }
+// Crop of the 1280x720 source video that contains the WHOLE animation (px):
+// the text slides out to x≈1193 and the crystal ring reaches x≈208, so nothing may be clipped.
+const CROP = { x: 196, y: 196, w: 1010, h: 326 }
+// Where the final, resting logo sits inside the source frame. Used to cancel the extra
+// animation space with negative margins so the logo aligns like a normal inline logo.
+const REST = { left: 301, right: 1022 }
 const VIDEO = { w: 1280, h: 720 }
 
 /**
- * Animated Zynex Labs logo (plays once, muted, and rests on the final frame).
+ * Animated Zynex Labs logo (muted, loops forever while visible; static final frame with reduced motion).
  * The video has a light-gray background, so CSS filters + blend modes make it
  * blend into white (light) or dark (dark) surfaces.
  */
 export function Logo({ className = '', size = 'md', variant = 'light', immediate = false }: LogoProps) {
-  const height = size === 'lg' ? 68 : 54
-  const width = Math.round((height * CROP.w) / CROP.h)
+  const height = size === 'lg' ? 96 : 76
+  const scale = height / CROP.h
+  const width = Math.round(CROP.w * scale)
+  const marginLeft = -Math.round((REST.left - CROP.x) * scale)
+  const marginRight = -Math.round((CROP.x + CROP.w - REST.right) * scale)
   const wrapRef = useRef<HTMLSpanElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [failed, setFailed] = useState(false)
@@ -40,17 +47,16 @@ export function Logo({ className = '', size = 'md', variant = 'light', immediate
       return
     }
 
-    let started = false
     let visible = false
     let ready = immediate
-    const tryPlay = () => {
-      if (started || !visible || !ready) return
-      started = true
-      video.play().catch(() => { started = false })
+    const sync = () => {
+      if (visible && ready) video.play().catch(() => {})
+      else video.pause()
     }
+    const tryPlay = sync
 
     const introWillRun = !immediate && sessionStorage.getItem('zynex-loading-seen') !== 'true'
-    const onIntroDone = () => { ready = true; tryPlay() }
+    const onIntroDone = () => { ready = true; sync() }
     let fallback = 0
     if (introWillRun) {
       window.addEventListener('zynex:intro-done', onIntroDone, { once: true })
@@ -83,20 +89,22 @@ export function Logo({ className = '', size = 'md', variant = 'light', immediate
       role="img"
       aria-label="Zynex Labs"
       className={`relative inline-block shrink-0 overflow-hidden ${className}`}
-      style={{ height, width }}
+      style={{ height, width, marginLeft, marginRight }}
     >
       {failed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={variant === 'dark' ? '/logo-full-light.png' : '/logo-full.png'}
           alt=""
-          className="h-full w-full object-contain"
+          className="absolute object-contain"
+          style={{ left: -marginLeft, width: Math.round((REST.right - REST.left) * scale), top: 0, height: '100%' }}
         />
       ) : (
         <video
           ref={videoRef}
           src="/logo-intro.mp4"
           muted
+          loop
           playsInline
           preload="auto"
           aria-hidden="true"
