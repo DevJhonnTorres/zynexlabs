@@ -20,7 +20,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-white">
-      <div className="mx-auto flex h-[96px] max-w-[1200px] items-center justify-between px-5 md:px-12">
+      <div className="mx-auto flex h-[84px] max-w-[1200px] items-center justify-between px-5 md:px-12">
         <Link href="/" className="no-underline" aria-label="Zynex Labs home">
           <Logo />
         </Link>

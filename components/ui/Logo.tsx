@@ -25,7 +25,7 @@ const VIDEO = { w: 1280, h: 720 }
  * blend into white (light) or dark (dark) surfaces.
  */
 export function Logo({ className = '', size = 'md', variant = 'light', immediate = false }: LogoProps) {
-  const height = size === 'lg' ? 96 : 76
+  const height = size === 'lg' ? 76 : 62
   const scale = height / CROP.h
   const width = Math.round(CROP.w * scale)
   const marginLeft = -Math.round((REST.left - CROP.x) * scale)
